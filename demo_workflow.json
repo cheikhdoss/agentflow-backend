@@ -1,0 +1,58 @@
+{
+  "id": "wf-notes",
+  "name": "Rapport de notes M2GL",
+  "nodes": [
+    {
+      "id": "in",
+      "type": "input",
+      "position": {"x": 40, "y": 140},
+      "data": {"welcome_message": "Pret pour traiter notes_M2GL.xlsx"}
+    },
+    {
+      "id": "agent",
+      "type": "agent",
+      "position": {"x": 320, "y": 120},
+      "data": {
+        "model": "gemini-2.5-flash",
+        "temperature": 0,
+        "system_prompt": "Tu es l'assistant de la scolarite M2GL. Utilise les outils Excel et Fichiers pour repondre exactement a la demande et termine par un resume des fichiers crees ou deplaces.",
+        "max_iterations": 12,
+        "memory": true
+      }
+    },
+    {
+      "id": "excel",
+      "type": "excel_tool",
+      "position": {"x": 200, "y": 340},
+      "data": {
+        "root": "workspace",
+        "allow_write": true,
+        "human_review": true
+      }
+    },
+    {
+      "id": "fs",
+      "type": "fs_tool",
+      "position": {"x": 460, "y": 340},
+      "data": {
+        "root": "workspace",
+        "extensions": [".xlsx", ".csv", ".txt"],
+        "allow_write": true,
+        "allow_delete": false,
+        "human_review": true
+      }
+    },
+    {
+      "id": "out",
+      "type": "output",
+      "position": {"x": 640, "y": 140},
+      "data": {"format": "markdown"}
+    }
+  ],
+  "edges": [
+    {"source": "in", "target": "agent"},
+    {"source": "excel", "target": "agent", "targetHandle": "tools"},
+    {"source": "fs", "target": "agent", "targetHandle": "tools"},
+    {"source": "agent", "target": "out"}
+  ]
+}
